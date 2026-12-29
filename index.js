@@ -622,7 +622,7 @@ var index_default = {
       return await handleRequest(request, env);
     } catch (error) {
       console.error("\u63A8\u9001\u63A5\u53E3\u9519\u8BEF", error);
-      return jsonResponse(request, env, { error: "\u63A8\u9001\u540E\u53F0\u6682\u65F6\u65E0\u6CD5\u5904\u7406\u8BF7\u6C42" }, 500);
+      return jsonResponse(request, env, { error: (error && error.message) || "\u63A8\u9001\u540E\u53F0\u6682\u65F6\u65E0\u6CD5\u5904\u7406\u8BF7\u6C42" }, 500);
     }
   },
   async scheduled(controller, env, ctx) {
